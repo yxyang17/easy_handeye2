@@ -10,17 +10,17 @@ from easy_handeye2.handeye_calibration import load_calibration
 
 class HandeyePublisher(rclpy.node.Node):
     def __init__(self):
-        super().__init__('handeye_publisher')
+        super().__init__("handeye_publisher")
 
-        self.declare_parameter('name', descriptor=ParameterDescriptor(type=ParameterType.PARAMETER_STRING))
-        name = self.get_parameter('name').get_parameter_value().string_value
+        self.declare_parameter("name", "")
+        name = self.get_parameter("name").get_parameter_value().string_value
 
-        self.get_logger().info(f'Loading the calibration with name {name}')
+        self.get_logger().info(f"Loading the calibration with name {name}")
 
         self.calibration = load_calibration(name)
         parameters = self.calibration.parameters
 
-        if parameters.calibration_type == 'eye_in_hand':
+        if parameters.calibration_type == "eye_in_hand":
             orig = parameters.robot_effector_frame
         else:
             orig = parameters.robot_base_frame
@@ -51,5 +51,5 @@ def main(args=None):
         handeye_publisher.destroy_node()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
